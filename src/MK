@@ -1,0 +1,11 @@
+g++ -Wno-deprecated-declarations -std=c++23 -g -O3 \
+    -I../../misc/src \
+    -I../../io_uring/src \
+    -I../../servers/src \
+    -I../../string_view/src \
+    -I../extern/libssh2/include \
+    ../../misc/src/log_file.cc ../../misc/src/log.cc mssh.cc \
+    -o mssh \
+    ../extern/libssh2/src/.libs/libssh2.a \
+    -L../extern/libssh2/src/.libs \
+    -ludns -luring -lcrypto -lz 
